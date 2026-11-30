@@ -1,0 +1,15 @@
+[Unit]
+Description=Exos - Suivi d'exercices physiques
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu
+EnvironmentFile=/home/ubuntu/.hermes/.env
+ExecStart=/usr/bin/python3 /home/ubuntu/.hermes/scripts/exos-server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
