@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Retraction des omoplates : les omoplates se serrent l'une vers l'autre puis se relachent">
+  <rect x="0" y="0" width="340" height="230" rx="16" fill="#1e222b"/>
+  <!-- tete (vue de dos) -->
+  <circle cx="170" cy="52" r="28" fill="#6c5ce7"/>
+  <!-- dos -->
+  <rect x="108" y="84" width="124" height="116" rx="30" fill="#5a6178"/>
+  <!-- colonne -->
+  <line x1="170" y1="94" x2="170" y2="192" stroke="#4a5065" stroke-width="4" stroke-linecap="round"/>
+  <!-- omoplate gauche -->
+  <ellipse cx="146" cy="120" rx="20" ry="27" fill="#6c5ce7">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 10 0; 0 0; 0 0" keyTimes="0;0.4;0.7;1" dur="5s" repeatCount="indefinite"/>
+  </ellipse>
+  <!-- omoplate droite -->
+  <ellipse cx="194" cy="120" rx="20" ry="27" fill="#6c5ce7">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; -10 0; 0 0; 0 0" keyTimes="0;0.4;0.7;1" dur="5s" repeatCount="indefinite"/>
+  </ellipse>
+  <!-- petites fleches vers le centre -->
+  <path d="M112 120 L132 120 M128 114 L134 120 L128 126" stroke="#8f7ff5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M228 120 L208 120 M212 114 L206 120 L212 126" stroke="#8f7ff5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="15" y="27" fill="#6b7280" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12" letter-spacing="1.5">EPAULES</text>
+</svg>
