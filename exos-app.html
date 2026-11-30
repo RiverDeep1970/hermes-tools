@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Exos</title>
+<style>
+:root{
+  --bg:#0f1115; --card:#171a21; --card2:#1e222b; --fg:#e8eaed; --mut:#9aa2ad;
+  --accent:#6c5ce7; --accent2:#00c2a8; --ok:#2f9e63; --danger:#e5484d; --line:#262a33; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent}
+.app-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.app-header h1{font-size:18px;margin:0;flex:1;letter-spacing:.5px}
+.app-header a{color:var(--mut);text-decoration:none;font-size:14px}
+.tabs{display:flex;gap:8px;padding:10px 14px 0;max-width:760px;margin:0 auto}
+.tab{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;color:var(--mut);
+  background:var(--card);border:1px solid var(--line);cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.content{padding:14px 14px 90px;max-width:760px;margin:0 auto}
+.view{display:none}
+.view.active{display:block}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.stat .n{font-size:24px;font-weight:700}
+.stat .l{font-size:12px;color:var(--mut);margin-top:2px}
+h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:20px 4px 8px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.ex.done{border-color:var(--ok);background:linear-gradient(0deg,rgba(47,158,99,.08),rgba(47,158,99,.08))}
+.ex-row{display:flex;align-items:center;gap:12px}
+.ex-txt{flex:1;min-width:0}
+.ex-nom{font-size:16px;font-weight:600}
+.ex-sub{font-size:12.5px;color:var(--mut);margin-top:3px}
+.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:20px;
+  background:var(--card2);color:var(--mut);margin-left:6px;vertical-align:middle}
+.cnt{font-size:15px;font-weight:700;color:var(--accent2);min-width:34px;text-align:center}
+.cnt.full{color:var(--ok)}
+.btn-fait{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);
+  background:transparent;color:var(--accent);font-size:22px;font-weight:700;cursor:pointer;flex:none}
+.btn-fait.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.ex-det{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;
+  color:#cfd4dc;line-height:1.5;display:none}
+.ex.open .ex-det{display:block}
+.anim-box{margin-top:10px;background:var(--card2);border-radius:10px;padding:14px;text-align:center;color:var(--mut);font-size:12.5px}
+.mini{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.mini .d{flex:1;min-width:38px;background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:8px 0;text-align:center;font-size:11px;color:var(--mut)}
+.mini .d .dot{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 4px;background:#3a3f4a}
+.mini .d.full .dot{background:var(--ok)}
+.mini .d.part .dot{background:#c99700}
+.empty{color:var(--mut);font-size:14px;padding:10px 4px}
+.hint{color:var(--mut);font-size:13px;margin:2px 4px 12px;line-height:1.45}
+/* Gerer */
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.gcard label{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:0 0 4px}
+.gcard input[type=text],.gcard input[type=number],.gcard input:not([type]),.gcard select,.gcard textarea{
+  width:100%;background:var(--bg);border:1px solid #333;border-radius:9px;color:var(--fg);
+  padding:10px;font-size:15px;font-family:inherit}
+.gcard textarea{min-height:56px;resize:vertical}
+.grow{margin-bottom:10px}
+.grow2,.grow3{display:flex;gap:10px;margin-bottom:10px}
+.grow2>div{flex:1}
+.grow3>div{flex:1}
+.jours{display:flex;gap:6px;flex-wrap:wrap}
+.jbox{position:relative}
+.jbox input{position:absolute;opacity:0;width:0;height:0}
+.jbox span{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:10px;
+  background:var(--bg);border:1px solid #333;color:var(--mut);font-size:12.5px;cursor:pointer;font-weight:600}
+.jbox input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.gfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;
+  padding-top:10px;border-top:1px dashed var(--line)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--fg);text-transform:none;letter-spacing:0}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.btn-del{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:9px;
+  padding:8px 12px;font-size:13px;cursor:pointer}
+.btn-add{width:100%;background:var(--card);border:1px dashed var(--accent);color:var(--accent);
+  border-radius:var(--r);padding:14px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:14px}
+.btn-save{position:sticky;bottom:16px;width:100%;background:var(--accent);border:0;color:#fff;border-radius:var(--r);
+  padding:16px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(108,92,231,.4)}
+.btn-save.busy{opacity:.6}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--accent);
+  color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .25s;z-index:100}
+.toast.show{opacity:1}
+.toast.err{background:var(--danger)}
+@media(max-width:380px){.btn-fait{width:46px;height:46px}.grow3{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <h1>Exos</h1>
+  <a href="/logout">Deconnexion</a>
+</div>
+<div class="tabs">
+  <div class="tab active" data-tab="today" onclick="EXOS.tab('today')">Aujourd hui</div>
+  <div class="tab" data-tab="gerer" onclick="EXOS.tab('gerer')">Gérer</div>
+</div>
+<div class="content">
+  <div class="view active" id="view-today">
+    <div class="stats" id="stats"></div>
+    <div class="mini" id="mini"></div>
+    <div id="listes"><p class="empty">Chargement...</p></div>
+  </div>
+  <div class="view" id="view-gerer"><p class="empty">Chargement...</p></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  "use strict";
+  var data=null, conf=null, curTab="today";
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function toast(msg,err){
+    var t=$("toast"); t.textContent=msg; t.className="toast show"+(err?" err":"");
+    setTimeout(function(){t.className="toast";},1900);
+  }
+  function api(path,body,cb){
+    var x=new XMLHttpRequest();
+    x.open(body?"POST":"GET",path,true);
+    x.setRequestHeader("Content-Type","application/json");
+    x.onload=function(){
+      if(x.status===401){window.location.href="/login";return;}
+      var j=null; try{j=JSON.parse(x.responseText);}catch(e){}
+      cb(x.status,j);
+    };
+    x.onerror=function(){toast("Erreur reseau",true);};
+    x.send(body?JSON.stringify(body):null);
+  }
+
+  // ---------- Aujourd hui ----------
+  function renderToday(){
+    if(!data) return;
+    var st=data.streak||0;
+    var tot=data.today.total||0, fai=data.today.done_total||0;
+    $("stats").innerHTML =
+      '<div class="stat"><div class="n">'+st+'</div><div class="l">jours sans faute</div></div>'+
+      '<div class="stat"><div class="n">'+fai+'/'+tot+'</div><div class="l">aujourd hui</div></div>';
+    var h=data.history||[], mh="";
+    for(var i=0;i<h.length;i++){
+      var d=h[i], cls=(d.total>0 && d.done>=d.total)?"full":(d.done>0?"part":"");
+      mh+='<div class="d '+cls+'"><span class="dot"></span>'+d.label+'<br>'+d.done+'/'+d.total+'</div>';
+    }
+    $("mini").innerHTML=mh;
+    var exercices=data.exercices||[];
+    var lieux=[["travail","Au travail"],["maison","A la maison"]];
+    var html="";
+    for(var L=0;L<lieux.length;L++){
+      var key=lieux[L][0], titre=lieux[L][1], items=[];
+      for(var e=0;e<exercices.length;e++){
+        if(exercices[e].lieu===key && exercices[e].actif!==false) items.push(exercices[e]);
+      }
+      if(!items.length) continue;
+      html+='<h2>'+titre+'</h2>';
+      for(var k=0;k<items.length;k++){
+        var x=items[k], cible=x.cible||1, fait=x.fait||0, full=fait>=cible;
+        html+='<div class="ex'+(full?" done":"")+'" id="ex-'+x.id+'">'+
+          '<div class="ex-row">'+
+            '<div class="ex-txt" onclick="EXOS.det(\''+x.id+'\')">'+
+              '<div class="ex-nom">'+x.nom+'<span class="badge">'+x.partie+'</span></div>'+
+              '<div class="ex-sub">'+x.duree+' &middot; '+desc(x)+'</div>'+
+            '</div>'+
+            '<div class="cnt'+(full?" full":"")+'">'+fait+'/'+cible+'</div>'+
+            '<button class="btn-fait'+(full?" done":"")+'" onclick="EXOS.plus(\''+x.id+'\')">'+(full?"\u2713":"+")+'</button>'+
+          '</div>'+
+          '<div class="ex-det">'+x.consigne+
+            '<div class="anim-box">'+(x.animation?'<img src="/asset/'+x.animation+'" alt="" style="max-width:100%">':'Animation a venir')+'</div>'+
+            '<div style="margin-top:8px"><a href="#" onclick="EXOS.reset(\''+x.id+'\');return false;" style="color:var(--mut);font-size:12.5px">Reinitialiser aujourd hui</a></div>'+
+          '</div>'+
+        '</div>';
+      }
+    }
+    $("listes").innerHTML=html||'<p class="empty">Aucun exercice actif pour aujourd hui.</p>';
+  }
+  function desc(x){
+    if(x.lieu==="travail") return x.frequence+"x par jour";
+    return "1x par jour, le soir";
+  }
+
+  // ---------- Gerer ----------
+  function activeExs(){return (conf&&conf.exercices)?conf.exercices:[];}
+  function renderGerer(){
+    if(!conf){$("view-gerer").innerHTML='<p class="empty">Chargement...</p>';return;}
+    var exs=activeExs(), h;
+    h='<p class="hint">Modifie les champs, coche les jours, puis <b>Enregistrer</b>. '
+      +'Decoche <b>Actif</b> pour suspendre un exercice sans le supprimer.</p>';
+    for(var i=0;i<exs.length;i++){
+      var x=exs[i], jours=x.jours||[1,2,3,4,5,6,7];
+      h+='<div class="gcard">'+
+        '<div class="grow"><label>Nom</label><input data-i="'+i+'" data-f="nom" type="text" value="'+esc(x.nom)+'"></div>'+
+        '<div class="grow2">'+
+          '<div><label>Partie du corps</label><input data-i="'+i+'" data-f="partie" type="text" value="'+esc(x.partie)+'"></div>'+
+          '<div><label>Lieu</label><select data-i="'+i+'" data-f="lieu">'+
+            '<option value="travail"'+(x.lieu==="travail"?" selected":"")+'>Travail</option>'+
+            '<option value="maison"'+(x.lieu==="maison"?" selected":"")+'>Maison</option></select></div>'+
+        '</div>'+
+        '<div class="grow2">'+
+          '<div><label>Frequence / jour</label><input data-i="'+i+'" data-f="frequence" type="number" min="1" value="'+(x.frequence||1)+'"></div>'+
+          '<div><label>Duree</label><input data-i="'+i+'" data-f="duree" type="text" value="'+esc(x.duree)+'"></div>'+
+        '</div>'+
+        '<div class="grow"><label>Jours</label><div class="jours">'+joursBoxes(i,jours)+'</div></div>'+
+        '<div class="grow"><label>Consigne</label><textarea data-i="'+i+'" data-f="consigne">'+esc(x.consigne)+'</textarea></div>'+
+        '<div class="gfoot">'+
+          '<label class="chk"><input type="checkbox" class="g-actif" data-i="'+i+'"'+(x.actif===false?"":" checked")+'> Actif</label>'+
+          '<button class="btn-del" onclick="EXOS.delExo('+i+')">Supprimer</button>'+
+        '</div></div>';
+    }
+    h+='<button class="btn-add" onclick="EXOS.addExo()">+ Ajouter un exercice</button>';
+    h+='<button class="btn-save" id="sav" onclick="EXOS.save()">Enregistrer</button>';
+    $("view-gerer").innerHTML=h;
+  }
+  var JL=["L","M","M","J","V","S","D"];
+  function joursBoxes(i,jours){
+    var h="";
+    for(var d=1;d<=7;d++){
+      var on=jours.indexOf(d)>=0;
+      h+='<label class="jbox"><input type="checkbox" class="g-jour" data-i="'+i+'" data-d="'+d+'"'+(on?" checked":"")+'><span>'+JL[d-1]+'</span></label>';
+    }
+    return h;
+  }
+  function getVal(i,f){
+    var el=document.querySelector('input[data-i="'+i+'"][data-f="'+f+'"],select[data-i="'+i+'"][data-f="'+f+'"],textarea[data-i="'+i+'"][data-f="'+f+'"]');
+    return el?el.value:"";
+  }
+  function collect(){
+    var exs=activeExs(), out=[];
+    for(var i=0;i<exs.length;i++){
+      var js=document.querySelectorAll('.g-jour[data-i="'+i+'"]'), arr=[];
+      for(var k=0;k<js.length;k++){ if(js[k].checked) arr.push(parseInt(js[k].getAttribute("data-d"),10)); }
+      var a=document.querySelector('.g-actif[data-i="'+i+'"]');
+      out.push({
+        id:exs[i].id||"", nom:getVal(i,"nom"), partie:getVal(i,"partie"), lieu:getVal(i,"lieu"),
+        fenetre:exs[i].fenetre||"", frequence:parseInt(getVal(i,"frequence"),10)||1,
+        duree:getVal(i,"duree"), consigne:getVal(i,"consigne"),
+        animation:exs[i].animation||null, jours:arr, actif:(a?a.checked:true)
+      });
+    }
+    return {version:conf.version||1, auteur:conf.auteur||"Alexis", note:conf.note||"", exercices:out};
+  }
+  function loadConfig(cb){ api("/api/config",null,function(st,j){ if(j){conf=j;renderGerer();} if(cb)cb(); }); }
+  function loadToday(){ api("/api/data",null,function(st,j){ data=j; renderToday(); }); }
+
+  window.EXOS={
+    tab:function(name){
+      curTab=name;
+      var ts=document.querySelectorAll(".tab");
+      for(var i=0;i<ts.length;i++) ts[i].className="tab"+(ts[i].getAttribute("data-tab")===name?" active":"");
+      $("view-today").className="view"+(name==="today"?" active":"");
+      $("view-gerer").className="view"+(name==="gerer"?" active":"");
+      if(name==="gerer") loadConfig();
+    },
+    plus:function(id){ api("/api/plus",{id:id},function(){ toast("Enregistre"); loadToday(); }); },
+    reset:function(id){ api("/api/reset",{id:id},function(){ loadToday(); }); },
+    det:function(id){
+      var el=$("ex-"+id); if(!el) return;
+      el.className=el.className.indexOf("open")>=0?el.className.replace(" open",""):el.className+" open";
+    },
+    addExo:function(){
+      activeExs().push({id:"",nom:"",partie:"",lieu:"travail",fenetre:"",jours:[1,2,3,4,5,6],
+        frequence:1,duree:"",consigne:"",animation:null,actif:true});
+      renderGerer();
+      window.scrollTo(0,document.body.scrollHeight);
+    },
+    delExo:function(i){
+      if(!window.confirm("Supprimer cet exercice ?")) return;
+      activeExs().splice(i,1); renderGerer();
+    },
+    save:function(){
+      var b=$("sav"); if(b){b.className="btn-save busy"; b.textContent="Enregistrement...";}
+      api("/api/config",collect(),function(st,j){
+        if(st===200&&j&&j.ok){ toast("Configuration enregistree"); loadConfig(); loadToday(); }
+        else { toast("Erreur : "+((j&&j.error)||st),true); }
+        if(b){b.className="btn-save"; b.textContent="Enregistrer";}
+      });
+    }
+  };
+
+  loadToday();
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden && curTab==="today") loadToday(); });
+})();
+</script>
+</body>
+</html>
