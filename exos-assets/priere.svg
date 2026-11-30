@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Prière : à genoux, se baisser vers le sol bras vers l'avant, puis remonter">
+  <defs>
+    <style>
+      .bg{fill:#1e222b}
+      .mat{fill:#2b3040}
+      .leg{fill:#5a6178}
+      .thigh{fill:#6a7190}
+      .spine{fill:#6c5ce7}
+      .head{fill:#9b8cff}
+      .arm{stroke:#8f7ff5}
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="340" height="230" rx="16"/>
+  <rect class="mat" x="58" y="190" width="224" height="10" rx="5"/>
+
+  <!-- jambe pliée posée au sol -->
+  <rect class="leg" x="110" y="180" width="24" height="18" rx="9"/>
+  <rect class="leg" x="126" y="180" width="64" height="18" rx="9"/>
+  <!-- cuisse verticale (genou -> hanche) -->
+  <rect class="thigh" x="168" y="146" width="24" height="42" rx="12"/>
+
+  <!-- HAUT DU CORPS : pivote vers l'avant depuis la hanche (180,148) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 180 148; 108 180 148; 108 180 148; 0 180 148; 0 180 148"
+      keyTimes="0;0.35;0.5;0.85;1" dur="8s" repeatCount="indefinite"/>
+
+    <!-- colonne -->
+    <rect class="spine" x="169" y="104" width="22" height="46" rx="11"/>
+    <!-- tete -->
+    <circle class="head" cx="180" cy="92" r="15"/>
+
+    <!-- BRAS : rotation propre depuis l'epaule (180,110) -> tendus vers l'avant -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 180 110; -150 180 110; -150 180 110; 0 180 110; 0 180 110"
+        keyTimes="0;0.35;0.5;0.85;1" dur="8s" repeatCount="indefinite"/>
+      <path class="arm" d="M180 110 L194 150" stroke-width="14" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="arm" cx="194" cy="150" r="8" fill="#8f7ff5" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- repere discret du mouvement -->
+  <text x="14" y="26" fill="#6b7280" font-family="system-ui,Segoe UI,Roboto,sans-serif"
+        font-size="12" letter-spacing="1.5">PRIERE</text>
+</svg>
