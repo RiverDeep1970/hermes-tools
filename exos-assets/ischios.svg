@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Etirement ischio-jambiers : jambe tendue, se pencher doucement vers le pied">
+  <rect x="0" y="0" width="340" height="230" rx="16" fill="#1e222b"/>
+  <rect x="52" y="196" width="236" height="8" rx="4" fill="#2b3040"/>
+  <!-- jambe tendue le long du tapis -->
+  <line x1="112" y1="182" x2="252" y2="182" stroke="#5a6178" stroke-width="18" stroke-linecap="round"/>
+  <rect x="248" y="174" width="28" height="16" rx="8" fill="#5a6178"/>
+  <!-- haut du corps : se penche vers le pied (pivot hanche) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 112 182; 70 112 182; 70 112 182; 0 112 182; 0 112 182"
+      keyTimes="0;0.35;0.5;0.85;1" dur="7s" repeatCount="indefinite"/>
+    <rect x="101" y="120" width="22" height="64" rx="11" fill="#6c5ce7"/>
+    <circle cx="112" cy="108" r="16" fill="#9b8cff"/>
+    <!-- bras tendu vers le pied -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 112 130; -60 112 130; -60 112 130; 0 112 130; 0 112 130"
+        keyTimes="0;0.35;0.5;0.85;1" dur="7s" repeatCount="indefinite"/>
+      <path d="M112 130 L152 152" stroke="#8f7ff5" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="152" cy="152" r="7" fill="#8f7ff5"/>
+    </g>
+  </g>
+  <text x="15" y="27" fill="#6b7280" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12" letter-spacing="1.5">JAMBES</text>
+</svg>
