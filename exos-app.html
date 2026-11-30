@@ -47,7 +47,7 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
   color:#cfd4dc;line-height:1.5;display:none}
 .ex.open .ex-det{display:block}
 .anim-box{margin-top:10px;background:var(--card2);border-radius:10px;padding:10px;text-align:center;color:var(--mut);font-size:12.5px}
-.anim-box img{max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+.anim-box img,.anim-box svg{max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
 .anim-cap{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin-top:6px}
 .mini{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .mini .d{flex:1;min-width:38px;background:var(--card);border:1px solid var(--line);border-radius:9px;
@@ -171,13 +171,33 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
             '<button class="btn-fait'+(full?" done":"")+'" onclick="EXOS.plus(\''+x.id+'\')">'+(full?"\u2713":"+")+'</button>'+
           '</div>'+
           '<div class="ex-det">'+x.consigne+
-            '<div class="anim-box">'+(x.animation?'<img src="/asset/'+x.animation+'" alt="Animation de l exercice"><div class="anim-cap">Animation</div>':'Animation a venir')+'</div>'+
+            '<div class="anim-box">'+(x.animation?'<div class="anim-slot" data-anim="'+x.animation+'"></div><div class="anim-cap">Animation</div>':'Animation a venir')+'</div>'+
             '<div style="margin-top:8px"><a href="#" onclick="EXOS.reset(\''+x.id+'\');return false;" style="color:var(--mut);font-size:12.5px">Reinitialiser aujourd hui</a></div>'+
           '</div>'+
         '</div>';
       }
     }
     $("listes").innerHTML=html||'<p class="empty">Aucun exercice actif pour aujourd hui.</p>';
+    inlineAnim();
+  }
+  // Integre les SVG d'animation EN LIGNE (innerHTML) : affichage + animation garantis partout,
+  // y compris sur les navigateurs mobiles qui n'animent pas un SVG charge via <img>.
+  function inlineAnim(){
+    var slots=document.querySelectorAll('.anim-slot');
+    for(var i=0;i<slots.length;i++){
+      (function(slot){
+        var name=slot.getAttribute('data-anim');
+        if(!name) return;
+        var x=new XMLHttpRequest();
+        x.open('GET','/asset/'+name,true);
+        x.onload=function(){
+          if(x.status===200){ slot.innerHTML=x.responseText; }
+          else { slot.innerHTML='<span style="color:#6b7280;font-size:12px">Animation indisponible</span>'; }
+        };
+        x.onerror=function(){ slot.innerHTML='<span style="color:#6b7280;font-size:12px">Animation indisponible</span>'; };
+        x.send();
+      })(slots[i]);
+    }
   }
   function desc(x){
     if(x.lieu==="travail") return x.frequence+"x par jour";
