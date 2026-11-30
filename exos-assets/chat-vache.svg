@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Chat-vache : a quatre pattes, alterner dos rond et dos creux">
+  <rect x="0" y="0" width="340" height="230" rx="16" fill="#1e222b"/>
+  <rect x="52" y="196" width="236" height="8" rx="4" fill="#2b3040"/>
+  <!-- bras avant -->
+  <line x1="118" y1="122" x2="118" y2="196" stroke="#5a6178" stroke-width="16" stroke-linecap="round"/>
+  <!-- jambe arriere -->
+  <line x1="206" y1="122" x2="206" y2="196" stroke="#5a6178" stroke-width="16" stroke-linecap="round"/>
+  <!-- colonne qui ondule : cat (haut) <-> cow (bas) -->
+  <path d="M118 122 Q162 100 206 122" stroke="#6c5ce7" stroke-width="20" fill="none" stroke-linecap="round">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M118 122 Q162 100 206 122; M118 122 Q162 142 206 122; M118 122 Q162 142 206 122; M118 122 Q162 100 206 122; M118 122 Q162 100 206 122"
+      keyTimes="0;0.35;0.5;0.85;1"/>
+  </path>
+  <!-- tete + cou (suit le mouvement) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0; 0 -10; 0 -10; 0 0; 0 0" keyTimes="0;0.35;0.5;0.85;1" dur="6s" repeatCount="indefinite"/>
+    <line x1="120" y1="120" x2="106" y2="114" stroke="#6a7190" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="98" cy="112" r="15" fill="#9b8cff"/>
+  </g>
+  <text x="15" y="27" fill="#6b7280" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12" letter-spacing="1.5">DOS</text>
+</svg>
