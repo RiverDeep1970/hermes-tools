@@ -46,7 +46,9 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
 .ex-det{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;
   color:#cfd4dc;line-height:1.5;display:none}
 .ex.open .ex-det{display:block}
-.anim-box{margin-top:10px;background:var(--card2);border-radius:10px;padding:14px;text-align:center;color:var(--mut);font-size:12.5px}
+.anim-box{margin-top:10px;background:var(--card2);border-radius:10px;padding:10px;text-align:center;color:var(--mut);font-size:12.5px}
+.anim-box img{max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+.anim-cap{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin-top:6px}
 .mini{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .mini .d{flex:1;min-width:38px;background:var(--card);border:1px solid var(--line);border-radius:9px;
   padding:8px 0;text-align:center;font-size:11px;color:var(--mut)}
@@ -159,7 +161,7 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
       html+='<h2>'+titre+'</h2>';
       for(var k=0;k<items.length;k++){
         var x=items[k], cible=x.cible||1, fait=x.fait||0, full=fait>=cible;
-        html+='<div class="ex'+(full?" done":"")+'" id="ex-'+x.id+'">'+
+        html+='<div class="ex open'+(full?" done":"")+'" id="ex-'+x.id+'">'+
           '<div class="ex-row">'+
             '<div class="ex-txt" onclick="EXOS.det(\''+x.id+'\')">'+
               '<div class="ex-nom">'+x.nom+'<span class="badge">'+x.partie+'</span></div>'+
@@ -169,7 +171,7 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
             '<button class="btn-fait'+(full?" done":"")+'" onclick="EXOS.plus(\''+x.id+'\')">'+(full?"\u2713":"+")+'</button>'+
           '</div>'+
           '<div class="ex-det">'+x.consigne+
-            '<div class="anim-box">'+(x.animation?'<img src="/asset/'+x.animation+'" alt="" style="max-width:100%">':'Animation a venir')+'</div>'+
+            '<div class="anim-box">'+(x.animation?'<img src="/asset/'+x.animation+'" alt="Animation de l exercice"><div class="anim-cap">Animation</div>':'Animation a venir')+'</div>'+
             '<div style="margin-top:8px"><a href="#" onclick="EXOS.reset(\''+x.id+'\');return false;" style="color:var(--mut);font-size:12.5px">Reinitialiser aujourd hui</a></div>'+
           '</div>'+
         '</div>';
