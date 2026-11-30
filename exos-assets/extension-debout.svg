@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Extension lombaire debout : mains sur les reins, cambrer doucement vers l'arriere puis revenir">
+  <rect x="0" y="0" width="340" height="230" rx="16" fill="#1e222b"/>
+  <rect x="58" y="200" width="224" height="8" rx="4" fill="#2b3040"/>
+  <!-- jambe -->
+  <rect x="150" y="150" width="26" height="54" rx="13" fill="#5a6178"/>
+  <!-- haut du corps qui s'arque (pivot hanche) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 163 152; -23 163 152; -23 163 152; 0 163 152; 0 163 152"
+      keyTimes="0;0.35;0.5;0.85;1" dur="6s" repeatCount="indefinite"/>
+    <rect x="151" y="98" width="24" height="58" rx="12" fill="#6c5ce7"/>
+    <circle cx="163" cy="84" r="17" fill="#9b8cff"/>
+    <!-- bras : main sur les reins -->
+    <path d="M158 110 L138 142" stroke="#8f7ff5" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- fleche du mouvement -->
+  <path d="M206 116 A40 40 0 0 0 200 150" stroke="#8f7ff5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="15" y="27" fill="#6b7280" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12" letter-spacing="1.5">DOS</text>
+</svg>
