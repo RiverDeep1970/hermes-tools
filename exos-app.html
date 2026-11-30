@@ -48,6 +48,7 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
 .ex.open .ex-det{display:block}
 .anim-box{margin-top:10px;background:var(--card2);border-radius:10px;padding:10px;text-align:center;color:var(--mut);font-size:12.5px}
 .anim-box img,.anim-box svg{max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+.anim-box picture{display:block}
 .anim-cap{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin-top:6px}
 .mini{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .mini .d{flex:1;min-width:38px;background:var(--card);border:1px solid var(--line);border-radius:9px;
@@ -171,7 +172,7 @@ h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)
             '<button class="btn-fait'+(full?" done":"")+'" onclick="EXOS.plus(\''+x.id+'\')">'+(full?"\u2713":"+")+'</button>'+
           '</div>'+
           '<div class="ex-det">'+x.consigne+
-            '<div class="anim-box">'+(x.animation?'<img src="/asset/'+x.animation+'" alt="Animation de l exercice"><div class="anim-cap">Animation</div>':'Animation a venir')+'</div>'+
+            '<div class="anim-box">'+(x.animation?'<picture><source srcset="/asset/'+x.animation+'.webp" type="image/webp"><img src="/asset/'+x.animation+'.gif" alt="Animation de l exercice" loading="lazy"></picture><div class="anim-cap">Animation</div>':'Animation a venir')+'</div>'+
             '<div style="margin-top:8px"><a href="#" onclick="EXOS.reset(\''+x.id+'\');return false;" style="color:var(--mut);font-size:12.5px">Reinitialiser aujourd hui</a></div>'+
           '</div>'+
         '</div>';
