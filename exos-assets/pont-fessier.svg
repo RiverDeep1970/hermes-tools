@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Pont fessier : sur le dos, monter le bassin puis redescendre">
+  <rect x="0" y="0" width="340" height="230" rx="16" fill="#1e222b"/>
+  <rect x="52" y="196" width="236" height="8" rx="4" fill="#2b3040"/>
+  <!-- tete au sol -->
+  <circle cx="72" cy="170" r="15" fill="#9b8cff"/>
+  <!-- dos : epaules au sol, hanche qui monte -->
+  <path d="M170 178 L88 178" stroke="#6c5ce7" stroke-width="20" fill="none" stroke-linecap="round">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M170 178 L88 178; M170 128 L88 178; M170 128 L88 178; M170 178 L88 178; M170 178 L88 178"
+      keyTimes="0;0.35;0.5;0.85;1"/>
+  </path>
+  <!-- cuisse : hanche -> genou -->
+  <path d="M170 178 L214 150" stroke="#5a6178" stroke-width="18" fill="none" stroke-linecap="round">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M170 178 L214 150; M170 128 L214 150; M170 128 L214 150; M170 178 L214 150; M170 178 L214 150"
+      keyTimes="0;0.35;0.5;0.85;1"/>
+  </path>
+  <!-- tibia + pied fixes -->
+  <line x1="214" y1="150" x2="214" y2="192" stroke="#5a6178" stroke-width="16" stroke-linecap="round"/>
+  <rect x="205" y="188" width="28" height="10" rx="5" fill="#5a6178"/>
+  <text x="15" y="27" fill="#6b7280" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12" letter-spacing="1.5">HANCHES</text>
+</svg>
